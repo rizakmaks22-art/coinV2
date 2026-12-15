@@ -9,6 +9,8 @@ import java.util.WeakHashMap;
 
 import eu.pb4.polymer.core.api.entity.PolymerEntity;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -47,7 +49,8 @@ public class CoinEntity extends ThrowableItemProjectile implements PolymerEntity
 
     @Override
     public EntityType<?> getPolymerEntityType(PacketContext context) {
-        return EntityType.SNOWBALL;
+        // Для игроков без модов монетка выглядит как летящий снежок
+        return BuiltInRegistries.ENTITY_TYPE.getValue(Identifier.withDefaultNamespace("snowball"));
     }
 
     @Override
@@ -117,7 +120,6 @@ public class CoinEntity extends ThrowableItemProjectile implements PolymerEntity
         arrow.setBaseDamage(2.0 + BONUS_DAMAGE * hits);
 
         arrow.setCritArrow(true);
-        arrow.hurtMarked = true;
     }
 
     private Vec3 findAim(ServerLevel level, AbstractArrow arrow, Vec3 from) {
