@@ -12,7 +12,7 @@ import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ChestMenu;
-import net.minecraft.world.inventory.ClickType;
+import net.minecraft.world.inventory.ContainerInput;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -38,7 +38,7 @@ public class TargetMenu extends ChestMenu {
         actions.put(11, () -> {
             current.mode = CoinSettings.Mode.NEAREST_MOB;
             player.closeContainer();
-            player.displayClientMessage(Component.literal("Цель монетки: ближайший моб"), true);
+            player.sendSystemMessage(Component.literal("Цель монетки: ближайший моб"), true);
         });
 
         container.setItem(13, button(Items.PLAYER_HEAD, "Ближайший игрок",
@@ -46,7 +46,7 @@ public class TargetMenu extends ChestMenu {
         actions.put(13, () -> {
             current.mode = CoinSettings.Mode.NEAREST_PLAYER;
             player.closeContainer();
-            player.displayClientMessage(Component.literal("Цель монетки: ближайший игрок"), true);
+            player.sendSystemMessage(Component.literal("Цель монетки: ближайший игрок"), true);
         });
 
         String name = current.targetName.isEmpty() ? "не выбран" : current.targetName;
@@ -74,7 +74,7 @@ public class TargetMenu extends ChestMenu {
                 current.target = other.getUUID();
                 current.targetName = otherName;
                 player.closeContainer();
-                player.displayClientMessage(Component.literal("Цель монетки: игрок " + otherName), true);
+                player.sendSystemMessage(Component.literal("Цель монетки: игрок " + otherName), true);
             });
         }
 
@@ -95,7 +95,7 @@ public class TargetMenu extends ChestMenu {
     }
 
     @Override
-    public void clicked(int slotId, int button, ClickType clickType, Player player) {
+    public void clicked(int slotId, int button, ContainerInput input, Player player) {
         // Предметы в окне нельзя забрать, нажатие только запускает действие
         Runnable action = actions.get(slotId);
         if (action != null && player instanceof ServerPlayer) {
