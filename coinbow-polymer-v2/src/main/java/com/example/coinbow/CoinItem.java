@@ -1,8 +1,7 @@
 package com.example.coinbow;
 
 import eu.pb4.polymer.core.api.item.PolymerItem;
-import eu.pb4.polymer.resourcepack.api.PolymerResourcePackUtils;
-import net.minecraft.resources.Identifier;
+import net.fabricmc.fabric.api.networking.v1.context.PacketContext;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -15,7 +14,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
-import net.fabricmc.fabric.api.networking.v1.context.PacketContext;
 
 /**
  * Серверный предмет. Без ресурспака выглядит как золотой самородок,
@@ -30,11 +28,6 @@ public class CoinItem extends Item implements PolymerItem {
     @Override
     public Item getPolymerItem(ItemStack stack, PacketContext context) {
         return Items.GOLD_NUGGET;
-    }
-
-    @Override
-    public Identifier getPolymerItemModel(ItemStack stack, PacketContext context) {
-        return PolymerResourcePackUtils.hasMainPack(context) ? CoinBowMod.id("coin") : null;
     }
 
     @Override
